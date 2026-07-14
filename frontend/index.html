@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioSuraksha — Heart Risk & Ayurvedic Wellness</title>
+  <meta name="description" content="An ML-powered 10-year cardiac-risk screening platform with matched Ayurvedic and lifestyle guidance, tuned for Asian-Indian risk thresholds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- ── Top bar ─────────────────────────────────────────── -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+          <path d="M6 12h3l1.5-3 2 6 1.5-3h4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>CardioSuraksha</strong>
+        <span>Cardiac risk screening · Ayurvedic wellness</span>
+      </div>
+    </a>
+    <div class="topbar-right">
+      <a href="#how" class="btn btn-ghost btn-sm nav-link-desktop">How it works</a>
+      <a href="app.html" class="btn btn-primary btn-sm">Start assessment →</a>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="pill">ML model · trained on the Framingham Heart Study</span>
+      <h1>Know your heart. <span class="grad">Heal it the natural way.</span></h1>
+      <p>CardioSuraksha estimates your 10-year risk of a cardiac event from a few
+         field-collectable measurements — tuned with Asian-Indian thresholds —
+         then matches whatever is driving that risk to targeted Ayurvedic herbs,
+         diet and lifestyle guidance.</p>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat"><b id="statAuc">0.73</b><span>Model ROC-AUC</span></div>
+        <div class="stat"><b>13</b><span>Field parameters</span></div>
+        <div class="stat"><b>10-yr</b><span>CHD risk horizon</span></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="app.html" class="btn btn-primary btn-lg">Start my assessment →</a>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="pulse-ring"></div>
+      <svg viewBox="-16 0 544 512" class="hero-heart" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#0d9488"/>
+          </linearGradient>
+        </defs>
+        <path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z" fill="url(#hg)"/>
+        <path class="ecg" d="M64 256h77l26-67 41 133 31-102 26 36h133" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <main class="layout landing">
+
+    <!-- ── How it works ──────────────────────────────────── -->
+    <section id="how" class="land-section">
+      <div class="land-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From a home visit to a tailored care plan — in five steps</h2>
+        <p class="muted">Every step maps directly onto the platform's screening-parameter
+           design: field-collectable first, lab values optional, guidance always
+           traceable back to a specific number you entered.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Log your health profile</h3>
+          <p>Enter what's collectable at a home visit — age, sex, height/weight
+             (BMI auto-calculated), blood pressure, resting heart rate, tobacco use
+             and history. Add optional lab values (cholesterol, glucose) and a
+             lifestyle log (sleep, stress, activity, diet, alcohol) to sharpen
+             your result.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>ML estimates your 10-year risk</h3>
+          <p>A logistic-regression model — cross-validated against Random Forest
+             and Gradient Boosting and trained on the public Framingham Heart
+             Study cohort — scores your 10-year risk of a coronary event, then a
+             separate isotonic-calibration step reshapes that into a well-calibrated
+             probability.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>See what's driving your score</h3>
+          <p>Every input's contribution to your score is ranked and shown as a bar
+             — plus which of your values sit above Asian-Indian-specific cutoffs
+             (Misra 2009), so you know exactly which numbers to act on.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Get matched Ayurvedic &amp; lifestyle guidance</h3>
+          <p>Each active risk driver — high BP, blood sugar, poor sleep, stress,
+             tobacco use — is mapped to specific Ayurvedic herbs (with botanical
+             name, traditional use and an honest evidence note), plus diet, daily
+             routine and yoga/pranayama guidance.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <h3>Track your trend over time</h3>
+          <p>Save each assessment to a personal health log under your own ID and
+             watch your risk score move as you act on the guidance — useful for
+             yourself or for an ASHA/health worker following up with you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Methodology ───────────────────────────────────── -->
+    <section class="land-section">
+      <div class="land-head">
+        <span class="eyebrow">The model</span>
+        <h2>Built on validated cardiovascular risk science</h2>
+        <p class="muted">Parameters and cutoffs are not arbitrary — they follow a
+           three-filter design.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>1. Evidence of predictive association</h3>
+          <p>Candidate variables are drawn from the <b>INTERHEART study</b>
+             (Yusuf et al., <em>Lancet</em> 2004) — nine modifiable factors that
+             explain ~90% of population-attributable risk for a first heart
+             attack worldwide — plus the INTERHEART Modifiable Risk Score and
+             WHO/ISH non-laboratory risk charts.</p>
+        </div>
+        <div class="method-card">
+          <h3>2. Asian-Indian applicability</h3>
+          <p>The INTERHEART South Asian component found the same nine factors
+             explain ~86% of risk in South Asians — but heart attacks strike
+             5–10 years earlier and at lower adiposity. Cutoffs (BMI, waist)
+             follow the <b>Consensus Statement for Asian Indians</b> (Misra et
+             al., 2009), not Western defaults.</p>
+        </div>
+        <div class="method-card">
+          <h3>3. Field-collectability</h3>
+          <p>A value a community health worker can't capture on a home visit is
+             useless however predictive. Parameters are tiered: <b>Tier 1</b> (BP
+             cuff, scale, tape) is required; <b>Tier 1.5</b> (glucometer) and
+             <b>Tier 2</b> (basic PHC lab — cholesterol) only refine the score,
+             never gate it.</p>
+        </div>
+      </div>
+      <div class="stat-strip">
+        <div><b>0.73</b><span>Cross-validated ROC-AUC</span></div>
+        <div><b>4,240</b><span>Training records (Framingham cohort)</span></div>
+        <div><b>3</b><span>Models compared (LR · RF · GBM)</span></div>
+        <div><b>0%</b><span>Server calls needed to score — runs offline in-browser</span></div>
+      </div>
+    </section>
+
+    <!-- ── Ayurvedic angle ───────────────────────────────── -->
+    <section class="land-section">
+      <div class="land-head">
+        <span class="eyebrow">🌿 The Ayurvedic angle</span>
+        <h2>Guidance that's traceable to your specific risk driver</h2>
+        <p class="muted">Not a generic wellness checklist — each card is matched to
+           the exact factor pushing your score up.</p>
+      </div>
+      <div class="ayur-preview-grid">
+        <div class="ayur-preview">
+          <h4>Elevated blood pressure</h4>
+          <p><b>Arjuna</b> (Terminalia arjuna) bark powder, reduced salt, Anulom-Vilom
+             pranayama.</p>
+        </div>
+        <div class="ayur-preview">
+          <h4>Poor sleep</h4>
+          <p><b>Ashwagandha</b> / <b>Jatamansi</b>, a fixed sleep schedule, warm-oil foot
+             massage, Yoga Nidra.</p>
+        </div>
+        <div class="ayur-preview">
+          <h4>High blood sugar</h4>
+          <p><b>Gurmar</b> / <b>Methi</b> (fenugreek), low-glycaemic grains, a post-meal
+             walk.</p>
+        </div>
+        <div class="ayur-preview">
+          <h4>Chronic stress</h4>
+          <p><b>Ashwagandha</b> / <b>Brahmi</b>, daily meditation, Bhramari pranayama.</p>
+        </div>
+      </div>
+      <p class="disclaimer land-disclaimer">⚠ Educational and complementary, not a
+         medical diagnosis or a replacement for prescribed treatment. Several
+         herbs interact with cardiac, blood-pressure or blood-sugar medication —
+         always consult a physician or a registered Ayurvedic practitioner before
+         starting, stopping or changing anything.</p>
+    </section>
+
+    <!-- ── Final CTA ─────────────────────────────────────── -->
+    <section class="land-section final-cta">
+      <h2>Ready to see where you stand?</h2>
+      <p class="muted">Takes about two minutes. No account needed — save a
+         snapshot only if you want to track your trend.</p>
+      <a href="app.html" class="btn btn-primary btn-lg">Start my assessment →</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>CardioSuraksha</strong> · Educational screening aid, not a medical diagnosis.
+       Model trained on the public Framingham Heart Study cohort; Asian-Indian cutoffs per Misra (2009).
+       Always consult a qualified physician.</p>
+  </footer>
+
+  <script src="assets/model.js"></script>
+  <script>
+    // theme toggle only (no assessment logic on the landing page)
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cs-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = root.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : cur === "light" ? "dark"
+        : (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cs-theme", next);
+    });
+    if (window.CARDIAC_MODEL) {
+      document.getElementById("statAuc").textContent =
+        window.CARDIAC_MODEL.metrics.LogisticRegression.cv_auc.toFixed(2);
+    }
+  </script>
+</body>
+</html>

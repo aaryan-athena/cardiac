@@ -1,0 +1,39 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+training/venv/
+
+# ── Training data & artifacts ──
+# The Framingham dataset is auto-downloaded by training/train.py on first run.
+training/data/*.csv
+# best_model.pkl is a reference-only artifact (highest-CV-AUC model, not used
+# for serving); model_meta.json IS required by the app and stays tracked.
+backend/models/best_model.pkl
+
+# ── Runtime user data ──
+# Per-user health-log snapshots saved via /api/log — personal data, never commit.
+backend/user_data/*.json
+
+# ── Node (if any tooling is added later) ──
+node_modules/
+npm-debug.log*
+
+# ── OS / editor cruft ──
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# ── Claude Code local state ──
+.claude/

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assess Your Risk — CardioSuraksha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- ── Top bar ─────────────────────────────────────────── -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+          <path d="M6 12h3l1.5-3 2 6 1.5-3h4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>CardioSuraksha</strong>
+        <span>Cardiac risk screening · Ayurvedic wellness</span>
+      </div>
+    </a>
+    <div class="topbar-right">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Home</a>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- ── Compact page header (full explanation lives on the landing page) ── -->
+  <section class="tool-head">
+    <span class="pill">10-year cardiac-risk assessment</span>
+    <h1>Your health profile</h1>
+    <p>Enter what you can measure at home. Add optional lab values and a lifestyle
+       log to sharpen your score and tailor your Ayurvedic guidance.</p>
+  </section>
+
+  <main class="layout">
+    <!-- ── Assessment form ───────────────────────────────── -->
+    <form id="assess" class="card form-card" autocomplete="off">
+      <div class="card-head">
+        <h2>Health profile</h2>
+        <p class="muted">Only the starred <span class="req">*</span> fields are required.
+          Lab values &amp; lifestyle logs sharpen your result.</p>
+      </div>
+
+      <fieldset>
+        <legend><span class="lg-num">1</span> Demographics</legend>
+        <div class="grid">
+          <label>Age <span class="req">*</span>
+            <input type="number" id="age" min="18" max="100" placeholder="30–100" required />
+            <small>Screened from 30 (earlier South-Asian onset)</small>
+          </label>
+          <label>Sex <span class="req">*</span>
+            <select id="male" required>
+              <option value="" disabled selected>Select</option>
+              <option value="1">Male</option>
+              <option value="0">Female</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="lg-num">2</span> Body measurements</legend>
+        <div class="grid grid-3">
+          <label>Height (cm) <span class="req">*</span>
+            <input type="number" id="height" min="120" max="220" step="0.1" placeholder="e.g. 168" required />
+          </label>
+          <label>Weight (kg) <span class="req">*</span>
+            <input type="number" id="weight" min="25" max="200" step="0.1" placeholder="e.g. 72" required />
+          </label>
+          <label>BMI (auto)
+            <input type="text" id="bmi" readonly placeholder="—" class="readonly" />
+            <small id="bmiNote">Overweight ≥ 23 · Obese ≥ 25 (Asian Indian)</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="lg-num">3</span> Vitals</legend>
+        <div class="grid grid-3">
+          <label>Systolic BP (mmHg) <span class="req">*</span>
+            <input type="number" id="sysBP" min="70" max="260" placeholder="e.g. 120" required />
+          </label>
+          <label>Diastolic BP (mmHg) <span class="req">*</span>
+            <input type="number" id="diaBP" min="40" max="160" placeholder="e.g. 80" required />
+          </label>
+          <label>Resting heart rate (bpm) <span class="req">*</span>
+            <input type="number" id="heartRate" min="30" max="200" placeholder="e.g. 72" required />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="lg-num">4</span> Behaviour &amp; history</legend>
+        <div class="grid">
+          <label>Tobacco use
+            <select id="currentSmoker">
+              <option value="0" selected>Never / not current</option>
+              <option value="1">Current (incl. bidi, khaini, gutka)</option>
+            </select>
+          </label>
+          <label>Cigarettes / bidis per day
+            <input type="number" id="cigsPerDay" min="0" max="90" value="0" />
+          </label>
+          <label class="check"><input type="checkbox" id="diabetes" /> Known diabetes</label>
+          <label class="check"><input type="checkbox" id="prevalentHyp" /> Diagnosed hypertension</label>
+          <label class="check"><input type="checkbox" id="BPMeds" /> On blood-pressure medication</label>
+          <label class="check"><input type="checkbox" id="family_history_cvd" /> Family history of premature heart disease</label>
+        </div>
+        <label class="check danger-check"><input type="checkbox" id="prior_cvd_event" /> I have had a prior heart attack, stroke or angina</label>
+      </fieldset>
+
+      <details class="opt">
+        <summary><span class="lg-num alt">+</span> Optional lab values <em>(Tier 1.5 / Tier 2 — refine the score)</em></summary>
+        <div class="grid grid-3">
+          <label>Total cholesterol (mg/dL)
+            <input type="number" id="totChol" min="80" max="600" placeholder="≥200 elevated" />
+          </label>
+          <label>Blood glucose (mg/dL)
+            <input type="number" id="glucose" min="40" max="500" placeholder="≥126 elevated" />
+          </label>
+        </div>
+      </details>
+
+      <details class="opt">
+        <summary><span class="lg-num alt">+</span> Lifestyle log <em>(powers tailored Ayurvedic advice)</em></summary>
+        <div class="grid grid-3">
+          <label>Sleep (hours/night)
+            <input type="number" id="sleep_hours" min="0" max="14" step="0.5" placeholder="e.g. 7" />
+          </label>
+          <label>Sleep quality
+            <select id="sleep_quality"><option value="">—</option><option>good</option><option>fair</option><option>poor</option></select>
+          </label>
+          <label>Stress level
+            <select id="stress_level"><option value="">—</option><option>low</option><option>moderate</option><option>high</option><option>severe</option></select>
+          </label>
+          <label>Physical activity
+            <select id="phys_activity"><option value="">—</option><option>sedentary</option><option>moderate</option><option>active</option></select>
+          </label>
+          <label>Fried / ghee-rich meals
+            <select id="diet_fried"><option value="">—</option><option>rare</option><option>sometimes</option><option>often</option><option>daily</option></select>
+          </label>
+          <label>Alcohol use
+            <select id="alcohol_use"><option value="">—</option><option>none</option><option>moderate</option><option>heavy</option></select>
+          </label>
+        </div>
+      </details>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="assessBtn">❤ Assess my cardiac risk</button>
+        <button type="reset" class="btn btn-ghost">Clear</button>
+        <span id="formError" class="form-error" role="alert"></span>
+      </div>
+    </form>
+
+    <!-- ── Results ───────────────────────────────────────── -->
+    <section id="results" class="results hidden">
+      <div class="card result-hero" id="resultHero">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 130" class="gauge">
+            <path d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="var(--track)" stroke-width="18" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#22c55e"/><stop offset="0.5" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="gauge-center">
+            <b id="riskPct">0%</b>
+            <span>10-yr risk</span>
+          </div>
+        </div>
+        <div class="result-summary">
+          <span id="riskBadge" class="risk-badge">—</span>
+          <p id="riskBlurb" class="risk-blurb"></p>
+          <div class="band-legend">
+            <span><i class="dot low"></i>Low &lt;10%</span>
+            <span><i class="dot mod"></i>Moderate 10–20%</span>
+            <span><i class="dot high"></i>High ≥20%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="driversCard">
+        <h3>What's driving your risk</h3>
+        <p class="muted">Ranked contribution of each factor to your score.</p>
+        <div id="driversList" class="drivers"></div>
+        <div id="flagsRow" class="flags"></div>
+      </div>
+
+      <div class="card ayur-card">
+        <div class="ayur-head">
+          <h3>🌿 Ayurvedic &amp; lifestyle guidance</h3>
+          <p class="muted">Matched to your specific risk drivers. Complementary — not a replacement for medical care.</p>
+        </div>
+        <div id="suggestions" class="suggest-grid"></div>
+        <div id="contextNotes" class="context-notes"></div>
+        <p id="disclaimer" class="disclaimer"></p>
+      </div>
+
+      <div class="card log-card">
+        <h3>📓 Save to your health log</h3>
+        <p class="muted">Track your risk over time. Stored under your ID for tailored trends.</p>
+        <div class="log-row">
+          <input type="text" id="userId" placeholder="Your name or email (ID)" />
+          <input type="text" id="logNote" placeholder="Note (optional) e.g. after 1 month of walking" />
+          <button class="btn btn-primary" id="saveLog">Save snapshot</button>
+          <button class="btn btn-ghost" id="viewHistory">View my trend</button>
+        </div>
+        <span id="logMsg" class="log-msg"></span>
+        <div id="history" class="history hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>CardioSuraksha</strong> · Educational screening aid, not a medical diagnosis.
+       Model trained on the public Framingham Heart Study cohort; Asian-Indian cutoffs per Misra (2009).
+       Always consult a qualified physician.</p>
+  </footer>
+
+  <script src="assets/model.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
